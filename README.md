@@ -1,8 +1,13 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Azure Emulator" width="720">
+  <img src="docs/banner.svg" alt="Azure Emulator" width="100%">
 </p>
 
-# Azure Emulator
+<p align="center">
+  <img src="https://img.shields.io/badge/language-Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go">
+  <img src="https://img.shields.io/badge/phases-35_complete-0078D4?style=flat-square" alt="35 phases">
+  <img src="https://img.shields.io/badge/persistence-BoltDB_(Single_File)-10b981?style=flat-square" alt="BoltDB">
+  <img src="https://img.shields.io/badge/clients-az_%C2%B7_azurerm_%C2%B7_Azure_SDKs-38bdf8?style=flat-square" alt="az and azurerm">
+</p>
 
 A local Microsoft Azure emulator written in Go. The goal is to expose REST
 APIs compatible with Azure's management and data-plane endpoints (Storage,
@@ -10,11 +15,75 @@ Key Vault, Compute, and others), persist everything in a single embedded
 file (BoltDB), and ship with a lightweight web console for inspecting
 resources — no real Azure subscription, nothing external required.
 
-Same idea as [gcp-emulator](../gcp-emulator), aimed at Azure instead of
+Same idea as [gcp-emulator](https://github.com/cmarin78/gcp-emulator), aimed at Azure instead of
 GCP: a portable binary (or container) that runs the same way on Windows,
 Linux, or macOS, against which you can point the real `az` CLI, the Azure
 Terraform provider (`azurerm`), and the official Azure SDKs by overriding
 their endpoints to `localhost`.
+
+---
+
+## ✨ Key Features
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**35+ Azure Services in Go**
+Storage (Blob/Queue/Table/Files), Key Vault, Compute, AKS, SQL, ACR, Redis, Service Bus, Cosmos DB, OpenAI &amp; ARM/Bicep.
+
+</td>
+<td width="33%" valign="top">
+
+**Real `az` &amp; `azurerm` Ready**
+Fake ARM metadata, Azure AD token issuer, case-insensitive ARM paths, and LRO async polling (`Azure-AsyncOperation`).
+
+</td>
+<td width="33%" valign="top">
+
+**Zero External Dependencies**
+Single embedded **BoltDB** file + vanilla-JS web console (`web/console`), zero Docker or external databases required.
+
+</td>
+</tr>
+</table>
+
+---
+
+## Quick Usage &amp; Terminal Preview
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+```bash
+# Run the local Azure emulator
+go run ./cmd/azure-emulator
+
+# Verify health & inspect embedded web console
+curl -s http://127.0.0.1:8080/healthz
+
+# Point Terraform azurerm / az CLI to localhost
+# (ARM + Data-Plane endpoints served locally)
+```
+
+</td>
+<td width="50%" valign="middle" align="center">
+  <img src="docs/terminal-preview.svg" alt="Azure Emulator Terminal Preview" width="100%">
+</td>
+</tr>
+</table>
+
+---
+
+## ⚙️ Architecture Flow
+
+```mermaid
+flowchart LR
+    A["az CLI / Terraform azurerm /<br/>Azure SDKs"] --> B["Go ARM &amp; Data-Plane Router<br/>(LRO Async + Auth Stub)"]
+    B --> C["35 Service Engines<br/>(Storage · KV · Compute · SQL)"]
+    C --> D["Embedded BoltDB<br/>+ Web Console (web/console)"]
+```
 
 ## Current status
 
