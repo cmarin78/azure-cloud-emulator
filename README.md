@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Azure Emulator" width="100%">
+  <img src="docs/azure-emulator-hero.png" alt="Azure Emulator — Portable Local Microsoft Azure Emulator in Go" width="100%">
 </p>
 
 <p align="center">
